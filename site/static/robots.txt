@@ -1,0 +1,5 @@
+# m.wecitizens.social — robots.txt (marketing and docs site for WeCitizens Social)
+User-agent: *
+Allow: /
+
+Sitemap: https://m.wecitizens.social/sitemap.xml
