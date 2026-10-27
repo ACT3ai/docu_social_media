@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "@docusaurus/Link";
 import Layout from "@theme/Layout";
+import Head from "@docusaurus/Head";
 import Heading from "@theme/Heading";
 import OpenSourceBackbones from "@site/internal/components/OpenSourceBackbones";
 
@@ -379,6 +380,10 @@ export default function Home2(): ReactNode {
       title="Speak Freely. Grow Your Audience."
       description="WeCitizens Social is a censorship-resistant social network built on Nostr. Free speech, transparent ranking, open code, open standards — seven promises to every citizen."
     >
+      {/* Alternate home design: the real home page is /. Keep this out of search. */}
+      <Head>
+        <meta name="robots" content="noindex" />
+      </Head>
       <HomepageHeader />
       <main>
         <PainSection />

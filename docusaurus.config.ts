@@ -28,6 +28,33 @@ const config: Config = {
 
   headTags: [
     {
+      // Who runs this site (every page). The network itself is wecitizens.social.
+      tagName: "script",
+      attributes: { type: "application/ld+json" },
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://wecitizens.social/#organization",
+            name: "WeCitizens Social",
+            alternateName: "We The Citizens",
+            url: "https://wecitizens.social/",
+            logo: "https://wecitizens.social/img/android-chrome-512x512.png",
+            parentOrganization: { "@type": "Organization", name: "ACT 3 AI, Inc." },
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://m.wecitizens.social/#website",
+            name: "WeCitizens Social",
+            url: "https://m.wecitizens.social/",
+            inLanguage: "en",
+            publisher: { "@id": "https://wecitizens.social/#organization" },
+          },
+        ],
+      }),
+    },
+    {
       tagName: "link",
       attributes: { rel: "preconnect", href: "https://fonts.googleapis.com" },
     },
@@ -68,6 +95,9 @@ const config: Config = {
         },
         blog: {
           path: "site/blog",
+          blogTitle: "Blog: News, Nostr Guides and Updates",
+          blogDescription:
+            "News, guides and updates from WeCitizens Social: the Nostr protocol, decentralized social media, and getting started.",
           showReadingTime: true,
           feedOptions: {
             type: ["rss", "atom"],
@@ -84,12 +114,20 @@ const config: Config = {
         theme: {
           customCss: "./internal/css/custom.css",
         },
+        // Thin listing pages and the alternate home design stay out of the sitemap.
+        sitemap: {
+          ignorePatterns: ["/blog/tags/**", "/blog/authors/**", "/blog/archive", "/home2"],
+        },
       } satisfies Preset.Options,
     ],
   ],
 
   themeConfig: {
-    image: "img/wecitizens-social-card.jpg",
+    image: "img/wecitizens-social-card-1200x630.jpg",
+    metadata: [
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+    ],
     colorMode: {
       defaultMode: "light",
       disableSwitch: true,
