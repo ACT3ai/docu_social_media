@@ -414,8 +414,8 @@ export default function InfluencersOverview(): ReactNode {
   useScrollReveal();
   return (
     <Layout
-      title="WeCitizens Social Influencer Program — Earn 40% of Subscription Revenue"
-      description="Refer paying subscribers to WeCitizens Social and earn 40% of net subscription revenue for as long as they stay subscribed. Permanent first-touch attribution, branded landing pages, monthly payouts."
+      title="Influencer Program: 40% Revenue Share"
+      description="Refer paying subscribers to WeCitizens Social and earn 40% of net subscription revenue for as long as they stay subscribed. Monthly payouts."
     >
       <main>
         <Hero />

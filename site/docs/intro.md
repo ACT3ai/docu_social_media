@@ -1,4 +1,7 @@
 ---
+title: Introduction to WeCitizens Social
+sidebar_label: Welcome to WeCitizens Social
+description: WeCitizens Social is a decentralized social media client built on the Nostr protocol. Learn the key concepts and how to get started.
 sidebar_position: 1
 ---
 

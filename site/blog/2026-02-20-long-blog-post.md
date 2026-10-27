@@ -1,4 +1,5 @@
 ---
+title_meta: "The Nostr Protocol: A Technical Overview"
 slug: understanding-nostr-protocol
 title: "Understanding the Nostr Protocol: A Technical Overview"
 authors: [wecitizens]

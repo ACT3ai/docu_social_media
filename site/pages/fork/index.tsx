@@ -351,7 +351,7 @@ export default function ForkOverview(): ReactNode {
   useScrollReveal();
   return (
     <Layout
-      title="Your Social Network — Our Open Source Code"
+      title="Your Social Network — Open Source Code"
       description="Run your own social network on WeCitizens Social's open source code. Premium subscriptions, influencer revenue share, attribution, and payouts all included."
     >
       <main>

@@ -1,4 +1,5 @@
 ---
+title_meta: Welcome to the WeCitizens Social Blog
 slug: welcome
 title: Welcome to WeCitizens Social
 authors: [wecitizens]

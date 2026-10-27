@@ -3,6 +3,7 @@
   "position": 3,
   "link": {
     "type": "generated-index",
-    "description": "Advanced WeCitizens Social features and configuration."
+    "description": "Advanced WeCitizens Social features and configuration, including NIP-05 verification and Zaps over the Lightning Network.",
+    "title": "Advanced Features"
   }
 }

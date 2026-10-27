@@ -1,4 +1,5 @@
 ---
+description: Notes are the primary way to share content on WeCitizens Social. Learn how to write and publish a note and join conversations.
 sidebar_position: 2
 ---
 

@@ -1,4 +1,5 @@
 ---
+description: Discover content and connect with people on the Nostr network. How following and feeds work on WeCitizens Social.
 sidebar_position: 3
 ---
 

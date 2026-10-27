@@ -1,4 +1,5 @@
 ---
+description: Your WeCitizens Social profile is your identity on the Nostr network. Here is how to set it up and manage it.
 sidebar_position: 1
 ---
 

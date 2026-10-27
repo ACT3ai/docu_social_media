@@ -282,7 +282,7 @@ export default function ConsumerOverview(): ReactNode {
   return (
     <Layout
       title="For Citizens — WeCitizens Social"
-      description="WeCitizens Social is the social network for citizens who refuse to be silenced. Free speech, open algorithms, open code, open standards — seven promises to every citizen."
+      description="The social network for citizens who refuse to be silenced. Free speech, open algorithms, open code, open standards: seven promises to every citizen."
     >
       <main>
         <Hero />
