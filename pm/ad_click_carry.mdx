@@ -1,0 +1,30 @@
+---
+title: Ad click carry on the WeTheCitizens.social docs
+---
+
+# Ad click carry (sign_up_cpa_social test 2026-12-08)
+
+A podcaster's tracked link (`https://wethecitizens.tv/ads/t/l/{code}`) lands a visitor on these docs
+(m.wecitizens.social) with `?wtc_clid=t2_…` and optionally `?wtc_ref=<provider code>`. The free account
+is created on the app (wecitizens.social), which keeps the click id at boot and sends it with the
+sign-up request (~/BGit/all/social/pm/monetization/ads/ads.mdx §3-§4). These docs only KEEP the ids
+while the visitor reads and CARRY them onto every link to the app.
+
+This is the family's ONE shared design, written first for the .io docs:
+~/BGit/act3/docus_we_citizens/pm/ad_click_carry.mdx (§1 what is kept and for how long, §2 Global Privacy
+Control, §3 decoration, §4 the test-track base URL). Every rule there applies here unchanged, except:
+
+* App hosts: `wecitizens.social` and `wethecitizens.social` (with or without `www.`). These docs
+  (`m.wecitizens.social`) are NOT an app host, so their own links are never decorated.
+* Test tracks: `WTC_APP_BASE_URL=http://social.localhost:8000 npm run build` rewrites every
+  `https://wecitizens.social/...` link to the local app and decorates it. Unset in production.
+* With no `wtc_*` parameter and nothing kept, the module writes nothing and changes no link.
+
+Links decorated today (2026-12-08): the navbar "Log In" / "Sign Up" (docusaurus.config.ts), the hero and
+bottom calls to action on site/pages/index.tsx and site/pages/consumer/index.tsx, and any later link to
+the app, because the module rewrites every `a[href]` on each route and again on click.
+
+Implemented in:
+~/BGit/act3/docu_social_media/src/clientModules/adClickCarry/core.mjs parseLanding(), writeRecord(), decorateHref(), carryOnLoad()
+~/BGit/act3/docu_social_media/src/clientModules/adClickCarry.js onRouteDidUpdate(), onCapture()
+Tests: ~/BGit/act3/docu_social_media/tests/unit/adClickCarry.test.mjs (`npm run test:unit`)
