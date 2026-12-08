@@ -54,32 +54,18 @@ const config: Config = {
         ],
       }),
     },
-    {
-      tagName: "link",
-      attributes: { rel: "preconnect", href: "https://fonts.googleapis.com" },
-    },
-    {
-      tagName: "link",
-      attributes: {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossorigin: "anonymous",
-      },
-    },
   ],
 
   // Ad click carry (pm/ad_click_carry.mdx): keep ?wtc_clid / ?wtc_ref from a tracked link and carry
   // them onto every link to the app. Inert for a visitor with no wtc_* parameter.
-  clientModules: ['./src/clientModules/adClickCarry.js'],
+  // Self-hosted fonts (src/clientModules/fonts.js): no render-blocking third-party stylesheet.
+  clientModules: ['./src/clientModules/fonts.js', './src/clientModules/adClickCarry.js'],
   // Read by the client module through @generated/docusaurus.config.
   customFields: {
     // Test tracks only (pm/ad_click_carry.mdx): WTC_APP_BASE_URL=http://social.localhost:8000 rewrites
     // links to https://wecitizens.social onto the local app. Unset in production.
     wtcAppBaseUrl: process.env.WTC_APP_BASE_URL || '',
   },
-  stylesheets: [
-    "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap",
-  ],
 
   plugins: [
     [
