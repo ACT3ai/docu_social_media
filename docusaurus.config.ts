@@ -118,7 +118,7 @@ const config: Config = {
   ],
 
   themeConfig: {
-    image: "img/wecitizens-social-card-1200x630.jpg",
+    image: "img/wethecitizens-social-card-1200x630.jpg",
     metadata: [
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
