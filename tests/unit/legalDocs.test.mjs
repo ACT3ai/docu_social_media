@@ -47,6 +47,15 @@ for (const [name, src] of Object.entries(docs)) {
   });
 }
 
+test('the Fork documents name Washington; Delaware appears only in the note about the change', () => {
+  const read = (f) => fs.readFileSync(new URL(`../../site/pages/fork/${f}`, import.meta.url), 'utf8');
+  const license = read('license.mdx');
+  assert.doesNotMatch(license.replace(/^24\.3 .*$/m, ''), /Delaware|Wilmington/);
+  assert.doesNotMatch(read('privacy.mdx'), /Delaware|Wilmington/);
+  assert.match(license, /laws of the State of Washington/);
+  assert.match(license, /seat of arbitration is Seattle, Washington/);
+});
+
 test('the embedded view is only for frames', () => {
   const top = {};
   top.self = top.top = top;
