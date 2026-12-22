@@ -294,11 +294,11 @@ function Architecture() {
     {
       v: (
         <>
-          $19
+          $19.95
           <span className={styles.statUnit}>/mo</span>
         </>
       ),
-      p: "Subscriber-funded. No ads, no pressure. You pay us, so we work for you — not advertisers.",
+      p: "Premium has no feed ads.",
     },
   ];
   return (

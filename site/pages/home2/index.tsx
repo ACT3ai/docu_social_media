@@ -96,8 +96,8 @@ const PROOF_STATS = [
     sub: "EigenTrust-based defense against bot swarms and coordinated takedown campaigns.",
   },
   {
-    headline: "$19/mo. No ads, no pressure.",
-    sub: "Subscriber-funded. You pay us, so we work for you — not for advertisers.",
+    headline: "$19.95/mo. No feed ads.",
+    sub: "Premium has no feed ads.",
   },
 ];
 
