@@ -53,6 +53,8 @@ test('the Fork documents name Washington; Delaware appears only in the note abou
   assert.doesNotMatch(license.replace(/^24\.3 .*$/m, ''), /Delaware|Wilmington/);
   assert.doesNotMatch(read('privacy.mdx'), /Delaware|Wilmington/);
   assert.match(license, /laws of the State of Washington/);
+  assert.match(license, /16430 NE 50th St, Redmond, WA 98052/);
+  assert.doesNotMatch(license, /On File With Company/);
   assert.match(license, /seat of arbitration is Seattle, Washington/);
 });
 
