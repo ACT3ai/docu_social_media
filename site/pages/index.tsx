@@ -294,11 +294,11 @@ function Architecture() {
     {
       v: (
         <>
-          $19
+          $19.95
           <span className={styles.statUnit}>/mo</span>
         </>
       ),
-      p: "Subscriber-funded. No ads, no pressure. You pay us, so we work for you — not advertisers.",
+      p: "Premium has no feed ads.",
     },
   ];
   return (
@@ -509,7 +509,7 @@ function CTA() {
           movement: speak here, build there.
         </p>
         <div className={clsx(styles.ctaLinks, styles.reveal, styles.d3)}>
-          <Link to="/consumer/license">License</Link>
+          <Link to="/consumer/license">Terms</Link>
           <span className={styles.ctaSep}>·</span>
           <Link to="/consumer/privacy">Privacy</Link>
           <span className={styles.ctaSep}>·</span>

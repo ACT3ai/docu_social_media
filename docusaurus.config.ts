@@ -59,7 +59,8 @@ const config: Config = {
   // Ad click carry (pm/ad_click_carry.mdx): keep ?wtc_clid / ?wtc_ref from a tracked link and carry
   // them onto every link to the app. Inert for a visitor with no wtc_* parameter.
   // Self-hosted fonts (src/clientModules/fonts.js): no render-blocking third-party stylesheet.
-  clientModules: ['./src/clientModules/fonts.js', './src/clientModules/adClickCarry.js'],
+  // embedded.js: the Ad Center shows the Terms page inside its own page; hide the site chrome there.
+  clientModules: ['./src/clientModules/fonts.js', './src/clientModules/adClickCarry.js', './src/clientModules/embedded.js', './src/clientModules/tocFollow.js'],
   // Read by the client module through @generated/docusaurus.config.
   customFields: {
     // Test tracks only (pm/ad_click_carry.mdx): WTC_APP_BASE_URL=http://social.localhost:8000 rewrites
@@ -111,7 +112,7 @@ const config: Config = {
         },
         // Thin listing pages and the alternate home design stay out of the sitemap.
         sitemap: {
-          ignorePatterns: ["/blog/tags/**", "/blog/authors/**", "/blog/archive", "/home2"],
+          ignorePatterns: ["/blog/tags/**", "/blog/authors/**", "/blog/archive", "/home2", "/influencers/license/", "/influencers/privacy/"],
         },
       } satisfies Preset.Options,
     ],
@@ -176,8 +177,8 @@ const config: Config = {
         {
           title: "Influencers",
           items: [
-            { label: "Terms", to: "/influencers/license" },
-            { label: "Privacy", to: "/influencers/privacy" },
+            { label: "Terms", to: "/consumer/license" },
+            { label: "Privacy", to: "/consumer/privacy" },
           ],
         },
         {

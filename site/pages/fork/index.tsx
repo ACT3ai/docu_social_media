@@ -127,7 +127,7 @@ const CARDS = [
   {
     title: "Influencer rev share, built in",
     tag: "Growth",
-    body: "30% of net subscription revenue in Year 1, 20% in Year 2 and beyond. Permanent first-touch attribution, branded creator landing pages, custom short URLs, and a dashboard that shows every subscriber, every payout, every dispute.",
+    body: "40% of net subscription revenue for as long as the subscriber stays. Permanent first-touch attribution, branded creator landing pages, custom short URLs, and a dashboard that shows every subscriber, every payout, every dispute.",
   },
   {
     title: "Attribution + payout engine",
@@ -180,9 +180,8 @@ const REASONS = [
     title: "A structural moat, not a feature.",
     body: (
       <>
-        The 30% / 20% rev share rate is one Twitter, Facebook, Instagram,
-        and YouTube cannot match — their ad-funded economics will not allow
-        it. You inherit that moat the moment you launch.
+        A 40% share of subscription revenue gives creators a reason to
+        bring their audience. The program ships with the code.
       </>
     ),
   },

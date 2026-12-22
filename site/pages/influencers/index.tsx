@@ -88,9 +88,9 @@ function Hero() {
               </Link>
               <Link
                 className={clsx(styles.btn, styles.btnOutline)}
-                to="/influencers/license"
+                to="/consumer/license"
               >
-                Read the agreement
+                Read the terms
               </Link>
             </div>
           </div>
@@ -143,8 +143,8 @@ const STEPS = [
     p: (
       <>
         You earn forty percent of net subscription revenue we actually
-        collect from your referred users. Premium plans are $19.99 and
-        $39.99 per month. You keep earning for as long as the user keeps
+        collect from your referred users. Premium plans are $19.95 and
+        $39.95 per month. You keep earning for as long as the user keeps
         paying.
       </>
     ),
@@ -173,8 +173,8 @@ function HowItWorks() {
             A clean, four-step loop.
           </h2>
           <p className={clsx(styles.lead, styles.reveal, styles.d2)}>
-            Get a link, send traffic, get attributed, get paid. No quarterly
-            thresholds, no clawback traps on revenue we already kept.
+            Get a link, send traffic, get attributed, get paid. Refunds
+            and chargebacks are subtracted.
           </p>
         </div>
         <div className={styles.charter}>
@@ -201,30 +201,20 @@ function PayoutMath() {
     {
       v: (
         <>
-          $8<span className={styles.statUnit}>/mo</span>
+          $7.98<span className={styles.statUnit}>/mo</span>
         </>
       ),
-      label: "Per $19.99 subscriber",
-      p: "Recurring, for as long as they stay subscribed.",
+      label: "At most, per $19.95 subscriber",
+      p: "Before processing fees and refunds. For as long as they stay subscribed.",
     },
     {
       v: (
         <>
-          $16<span className={styles.statUnit}>/mo</span>
+          $15.98<span className={styles.statUnit}>/mo</span>
         </>
       ),
-      label: "Per $39.99 subscriber",
-      p: "Recurring, for as long as they stay subscribed.",
-    },
-    {
-      v: (
-        <>
-          <span className={styles.red}>$800 – $1,600</span>
-          <span className={styles.statUnit}>/mo</span>
-        </>
-      ),
-      label: "Per 100 paid referrals",
-      p: "Annualizes to roughly $9,600 – $19,200 in recurring passive income.",
+      label: "At most, per $39.95 subscriber",
+      p: "Before processing fees and refunds. For as long as they stay subscribed.",
     },
   ];
   return (
@@ -235,7 +225,7 @@ function PayoutMath() {
             What 40% actually looks like
           </span>
           <h2 className={clsx(styles.display, styles.reveal, styles.d1)}>
-            Flat rate. No tiers, no caps, no &ldquo;up to.&rdquo;
+            A flat rate. No tiers.
           </h2>
           <p className={clsx(styles.lead, styles.leadOnNavy, styles.reveal, styles.d2)}>
             If a subscriber pays us, you get forty percent of what we keep
@@ -254,8 +244,8 @@ function PayoutMath() {
         <p className={clsx(styles.fineprint, styles.reveal)}>
           Net subscription revenue is gross subscription revenue minus
           refunds, chargebacks, sales tax, and payment-processor fees. The
-          exact definition lives in Section 1.4 of the{" "}
-          <Link to="/influencers/license">Influencer Rev-Share Agreement</Link>.
+          exact definition lives in Section 27 of our{" "}
+          <Link to="/consumer/license">Terms of Service</Link>.
         </p>
       </div>
     </section>
@@ -264,8 +254,8 @@ function PayoutMath() {
 
 const REASONS = [
   {
-    title: "Subscriptions, not ads.",
-    body: "WeCitizens Social makes money when users pay us directly. There is no ad sales team to feed, no advertiser veto over creator speech, and no incentive to suppress audiences advertisers dislike.",
+    title: "A share of subscriptions.",
+    body: "When someone you bring pays for a plan, you earn from that plan. It does not depend on ad revenue.",
   },
   {
     title: "The structural rate the incumbents can't match.",
@@ -367,12 +357,11 @@ function GettingStarted() {
             From application to first payout
           </span>
           <h2 className={clsx(styles.display, styles.reveal, styles.d1)}>
-            Four phases. Sixty days, give or take.
+            Four phases, from application to payout.
           </h2>
           <p className={clsx(styles.lead, styles.reveal, styles.d2)}>
-            Most accepted influencers go from application to first payout
-            in under sixty days, gated mostly by how fast your audience
-            converts.
+            How long it takes depends on when your audience subscribes and
+            when you finish payout setup.
           </p>
         </div>
         <div className={styles.phases}>
@@ -388,10 +377,9 @@ function GettingStarted() {
           The program is currently open to U.S. citizens and U.S. residents
           only. Full terms — including attribution rules, self-referral
           prohibitions, payout onboarding, and FTC disclosure obligations —
-          are in the{" "}
-          <Link to="/influencers/license">Influencer Rev-Share Agreement</Link>{" "}
-          and the companion{" "}
-          <Link to="/influencers/privacy">Privacy Policy</Link>.
+          are in our{" "}
+          <Link to="/consumer/license">Terms of Service</Link> (Sections 23 to
+          27) and our <Link to="/consumer/privacy">Privacy Policy</Link>.
         </p>
         <p className={clsx(styles.phaseFoot, styles.reveal)}>
           Your audience isn't only an audience here. WeCitizens Social is the
