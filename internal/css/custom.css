@@ -468,3 +468,10 @@ a.footer__title--link:hover {
     gap: 4px 10px;
   }
 }
+
+/* Embedded in another page (src/clientModules/embedded.js): the document only. */
+html[data-embedded] .navbar,
+html[data-embedded] .theme-announcement-bar,
+html[data-embedded] .footer {
+  display: none;
+}

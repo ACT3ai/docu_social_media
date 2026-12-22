@@ -349,7 +349,7 @@ function FinalCtaSection() {
         </div>
         <div className={styles.finalCtaPolicies}>
           <Link to="/consumer/license" className={styles.policyLink}>
-            License
+            Terms
           </Link>
           <span aria-hidden="true" className={styles.policyDot}>
             •

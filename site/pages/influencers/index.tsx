@@ -88,9 +88,9 @@ function Hero() {
               </Link>
               <Link
                 className={clsx(styles.btn, styles.btnOutline)}
-                to="/influencers/license"
+                to="/consumer/license"
               >
-                Read the agreement
+                Read the terms
               </Link>
             </div>
           </div>
@@ -254,8 +254,8 @@ function PayoutMath() {
         <p className={clsx(styles.fineprint, styles.reveal)}>
           Net subscription revenue is gross subscription revenue minus
           refunds, chargebacks, sales tax, and payment-processor fees. The
-          exact definition lives in Section 1.4 of the{" "}
-          <Link to="/influencers/license">Influencer Rev-Share Agreement</Link>.
+          exact definition lives in Section 27 of our{" "}
+          <Link to="/consumer/license">Terms of Service</Link>.
         </p>
       </div>
     </section>
@@ -388,10 +388,9 @@ function GettingStarted() {
           The program is currently open to U.S. citizens and U.S. residents
           only. Full terms — including attribution rules, self-referral
           prohibitions, payout onboarding, and FTC disclosure obligations —
-          are in the{" "}
-          <Link to="/influencers/license">Influencer Rev-Share Agreement</Link>{" "}
-          and the companion{" "}
-          <Link to="/influencers/privacy">Privacy Policy</Link>.
+          are in our{" "}
+          <Link to="/consumer/license">Terms of Service</Link> (Sections 23 to
+          27) and our <Link to="/consumer/privacy">Privacy Policy</Link>.
         </p>
         <p className={clsx(styles.phaseFoot, styles.reveal)}>
           Your audience isn't only an audience here. WeCitizens Social is the

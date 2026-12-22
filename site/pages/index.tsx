@@ -509,7 +509,7 @@ function CTA() {
           movement: speak here, build there.
         </p>
         <div className={clsx(styles.ctaLinks, styles.reveal, styles.d3)}>
-          <Link to="/consumer/license">License</Link>
+          <Link to="/consumer/license">Terms</Link>
           <span className={styles.ctaSep}>·</span>
           <Link to="/consumer/privacy">Privacy</Link>
           <span className={styles.ctaSep}>·</span>
