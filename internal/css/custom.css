@@ -125,6 +125,26 @@ a:hover {
   text-decoration: underline;
 }
 
+/* The page's contents list ("on this page"). The theme's own colors sit in a cascade layer, so the plain `a` rule
+   above beats them and every entry looked the same: say here which section is being read. */
+.table-of-contents__link {
+  color: var(--muted);
+  padding: 2px 8px;
+  border-radius: 0 4px 4px 0;
+}
+
+.table-of-contents__link:hover {
+  color: var(--red);
+  text-decoration: none;
+}
+
+.table-of-contents__link--active,
+.table-of-contents__link--active:hover {
+  color: var(--red);
+  background: var(--paper-3);
+  box-shadow: inset 3px 0 0 var(--red);
+}
+
 ::selection {
   background: var(--red);
   color: #fff;

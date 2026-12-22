@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import GithubSlugger from 'github-slugger';
+import {scrollFor} from '../../src/clientModules/tocFollow/scrollFor.mjs';
 import {isEmbedded} from '../../src/clientModules/embedded/isEmbedded.mjs';
 
 const read = (p) => fs.readFileSync(new URL(`../../site/pages/${p}`, import.meta.url), 'utf8');
@@ -52,4 +53,19 @@ test('the embedded view is only for frames', () => {
   assert.equal(isEmbedded(top), false);
   assert.equal(isEmbedded({self: {}, top: {}}), true);
   assert.equal(isEmbedded({get self() { throw new Error('denied'); }}), true);
+});
+
+test('the contents list marks the section being read, and the plain link color does not hide it', () => {
+  const css = fs.readFileSync(new URL('../../internal/css/custom.css', import.meta.url), 'utf8');
+  const color = (sel) => css.match(new RegExp(`(?:^|\\n)${sel}(?:,[^{]*)? \\{[^}]*?\\bcolor: ([^;]+);`))?.[1];
+  assert.ok(color('\\.table-of-contents__link'));
+  assert.ok(color('\\.table-of-contents__link--active'));
+  assert.notEqual(color('\\.table-of-contents__link'), color('\\.table-of-contents__link--active'));
+});
+
+test('the contents list scrolls only when the section being read is out of its view', () => {
+  const list = {top: 100, bottom: 500};
+  assert.equal(scrollFor(list, {top: 100, bottom: 140}), 0);
+  assert.equal(scrollFor(list, {top: 780, bottom: 820}), 500);
+  assert.equal(scrollFor(list, {top: -120, bottom: -80}), -400);
 });

@@ -60,7 +60,7 @@ const config: Config = {
   // them onto every link to the app. Inert for a visitor with no wtc_* parameter.
   // Self-hosted fonts (src/clientModules/fonts.js): no render-blocking third-party stylesheet.
   // embedded.js: the Ad Center shows the Terms page inside its own page; hide the site chrome there.
-  clientModules: ['./src/clientModules/fonts.js', './src/clientModules/adClickCarry.js', './src/clientModules/embedded.js'],
+  clientModules: ['./src/clientModules/fonts.js', './src/clientModules/adClickCarry.js', './src/clientModules/embedded.js', './src/clientModules/tocFollow.js'],
   // Read by the client module through @generated/docusaurus.config.
   customFields: {
     // Test tracks only (pm/ad_click_carry.mdx): WTC_APP_BASE_URL=http://social.localhost:8000 rewrites
