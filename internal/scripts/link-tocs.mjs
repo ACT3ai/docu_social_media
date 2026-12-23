@@ -5,7 +5,6 @@ const files = [
   "site/pages/consumer/license.mdx",
   "site/pages/consumer/privacy.mdx",
   "site/pages/fork/license.mdx",
-  "site/pages/fork/privacy.mdx",
 ];
 
 for (const rel of files) {

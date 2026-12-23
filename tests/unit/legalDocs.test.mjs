@@ -47,15 +47,15 @@ for (const [name, src] of Object.entries(docs)) {
   });
 }
 
-test('the Fork documents name Washington; Delaware appears only in the note about the change', () => {
-  const read = (f) => fs.readFileSync(new URL(`../../site/pages/fork/${f}`, import.meta.url), 'utf8');
-  const license = read('license.mdx');
-  assert.doesNotMatch(license.replace(/^24\.3 .*$/m, ''), /Delaware|Wilmington/);
-  assert.doesNotMatch(read('privacy.mdx'), /Delaware|Wilmington/);
-  assert.match(license, /laws of the State of Washington/);
-  assert.match(license, /16430 NE 50th St, Redmond, WA 98052/);
-  for (const f of ['license.mdx', 'privacy.mdx']) assert.doesNotMatch(read(f), /On File With Company/);
-  assert.match(license, /seat of arbitration is Seattle, Washington/);
+test('the fork license is the standard MIT text, and nothing still names the old agreement', () => {
+  const license = read('fork/license.mdx');
+  const mit = license.split('\n').filter((l) => l.startsWith('>')).map((l) => l.slice(1).trim()).join(' ').replace(/\s+/g, ' ').trim();
+  assert.match(mit, /^MIT License Copyright \(c\) 2026 ACT 3 AI, Inc\. Permission is hereby granted, free of charge, to any person obtaining a copy/);
+  assert.match(mit, /The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software\./);
+  assert.match(mit, /ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE\.$/);
+  assert.ok(!fs.existsSync(new URL('../../site/pages/fork/privacy.mdx', import.meta.url)));
+  const all = docs.terms + docs.privacy + fs.readFileSync(new URL('../../docusaurus.config.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(all, /Fork Operator|fork\/privacy|source-available/i);
 });
 
 test('the embedded view is only for frames', () => {
