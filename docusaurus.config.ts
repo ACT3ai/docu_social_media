@@ -189,13 +189,6 @@ const config: Config = {
           ],
         },
         {
-          title: "Ads and Copyright",
-          items: [
-            { label: "Political ad rules", to: "/consumer/ads/political" },
-            { label: "Copyright agent", to: "/consumer/copyright" },
-          ],
-        },
-        {
           title: "The Movement",
           items: [
             { label: "We The Citizens", href: "https://wethecitizens.io" },
