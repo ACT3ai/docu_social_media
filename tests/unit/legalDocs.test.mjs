@@ -80,3 +80,16 @@ test('the contents list scrolls only when the section being read is out of its v
   assert.equal(scrollFor(list, {top: 780, bottom: 820}), 500);
   assert.equal(scrollFor(list, {top: -120, bottom: -80}), -400);
 });
+
+test('the one Terms file holds the election ad rules and the copyright agent; the old pages only point to it', () => {
+  assert.match(docs.terms, /election Ad may not run until we approve it in writing/);
+  assert.match(docs.terms, /Attn: Copyright Agent\n> 16430 NE 50th St, Redmond, WA 98052, USA/);
+  assert.doesNotMatch(docs.terms + docs.privacy, /address on record/);
+  const slugger = new GithubSlugger();
+  const slugs = [...docs.terms.matchAll(/^#{1,6} (.+)$/gm)].map((m) => slugger.slug(m[1]));
+  for (const f of ['ads/political', 'copyright']) {
+    assert.ok(!fs.existsSync(new URL(`../../site/pages/consumer/${f}.mdx`, import.meta.url)), f);
+    const html = fs.readFileSync(new URL(`../../site/static/consumer/${f}/index.html`, import.meta.url), 'utf8');
+    assert.ok(slugs.includes(html.match(/url=\/consumer\/license\/#([^"]+)"/)[1]), f);
+  }
+});
