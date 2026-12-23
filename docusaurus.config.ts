@@ -184,8 +184,7 @@ const config: Config = {
         {
           title: "Your Social Network",
           items: [
-            { label: "Terms", to: "/fork/license" },
-            { label: "Privacy", to: "/fork/privacy" },
+            { label: "License (MIT)", to: "/fork/license" },
           ],
         },
         {

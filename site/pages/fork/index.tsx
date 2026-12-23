@@ -311,7 +311,7 @@ function CTA() {
           Stand up your own social network.
         </h2>
         <p className={clsx(styles.lead, styles.reveal, styles.d2)}>
-          The code is source-available. The economics are built in. The
+          The code is licensed under MIT. The economics are built in. The
           playbook ships with it. Request access, fork it, and deploy on AWS
           or your own hardware.
         </p>
