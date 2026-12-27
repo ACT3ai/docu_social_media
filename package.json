@@ -7,6 +7,7 @@
     "preinstall": "node internal/scripts/enforce-npm.mjs",
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
+    "prebuild": "node internal/scripts/legal_versions.mjs check",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
