@@ -51,7 +51,7 @@ test('a malformed file is refused', () => {
 test('bump writes the number, the date and the sha256, and keeps the comments', () => {
   const now = new Date('2027-02-03T04:05:06Z');
   const out = bumped(read('privacy.yaml'), 'new text', 'urgent', now);
-  assert.deepEqual(parse(out), {document: 'privacy_policy', version: '2.1.0', lastModified: stamp(now), sha256: sha256('new text')});
+  assert.deepEqual(parse(out), {document: 'privacy_policy', version: next(parse(read('privacy.yaml')).version, 'urgent'), lastModified: stamp(now), sha256: sha256('new text')});
   assert.equal(Date.parse(stamp(now)), now.getTime());
   assert.equal(out.split('\n').filter((l) => l.startsWith('#')).length, read('privacy.yaml').split('\n').filter((l) => l.startsWith('#')).length);
   assert.equal(problem('privacy', out, 'new text'), '');

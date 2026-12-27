@@ -1,19 +1,26 @@
-// The two legal documents: one version, working section numbers, and none of the statements that were untrue.
+// The two legal documents: the version they print, working section numbers, and none of the statements that were untrue.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import GithubSlugger from 'github-slugger';
+import {parse} from '../../internal/scripts/legal_versions.mjs';
 import {scrollFor} from '../../src/clientModules/tocFollow/scrollFor.mjs';
 import {isEmbedded} from '../../src/clientModules/embedded/isEmbedded.mjs';
 
 const read = (p) => fs.readFileSync(new URL(`../../site/pages/${p}`, import.meta.url), 'utf8');
 const docs = {terms: read('consumer/license.mdx'), privacy: read('consumer/privacy.mdx')};
-const version = (s) => s.match(/^\*\*Version:\*\* (\d{4}-\d{2}-\d{2})$/m)?.[1];
+const yaml = {terms: read('consumer/terms.yaml'), privacy: read('consumer/privacy.yaml')};
+const printed = (s) => s.match(/^\*\*Version:\*\* (\d+\.\d+\.\d+) \(([A-Z][a-z]+ \d{1,2}, \d{4})\)$/m);
+const longDate = (iso) => new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-US', {dateStyle: 'long', timeZone: 'UTC'});
 const sections = (s) => [...s.matchAll(/^## (\d+)\. (.+)$/gm)].map((m) => ({n: Number(m[1]), text: `${m[1]}. ${m[2]}`}));
 
-test('both documents carry the same version', () => {
-  assert.ok(version(docs.terms));
-  assert.equal(version(docs.terms), version(docs.privacy));
+test('each document prints the number and the date of its version file', () => {
+  for (const [name, src] of Object.entries(docs)) {
+    const [, number, date] = printed(src) ?? [];
+    const y = parse(yaml[name]);
+    assert.equal(number, y.version, name);
+    assert.equal(date, longDate(y.lastModified), name);
+  }
 });
 
 for (const [name, src] of Object.entries(docs)) {
