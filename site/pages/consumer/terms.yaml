@@ -1,0 +1,10 @@
+# Version of the published Terms of Service: {material}.{urgent}.{non_material}
+#   material      the change affects people's rights or duties: everyone is asked to agree again. +1, the others back to 0.
+#   urgent        a change that cannot wait (law, safety, security): everyone is asked to agree again. +1, non_material back to 0.
+#   non_material  wording, spelling, layout: people get a short notice. +1.
+# Every change of license.mdx needs a new version. Never edit this file by hand:
+#   node internal/scripts/legal_versions.mjs bump terms <material|urgent|non_material>
+document: terms_of_service
+version: "2.0.2"
+last_modified: "2026-12-23T02:18:04-08:00"  # when the text last changed
+sha256: "81a9b0e1d4eaa35937bdecff2da0d488551f63e1e710891677508b94a271275f"
