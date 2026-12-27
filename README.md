@@ -63,6 +63,20 @@ npm run build
 Generates static output in `build/`. Deployment runs from `.github/workflows/pages.yml` on every push
 to `main`; `site/static/CNAME` pins the published host to `m.wecitizens.social`.
 
+## Changing the Terms of Service or the Privacy Policy
+
+`site/pages/consumer/terms.yaml` and `privacy.yaml` hold the version of `license.mdx` and `privacy.mdx`. The build
+publishes all four at `https://m.wecitizens.social/consumer/`, and the apps read them there. After every change of a text:
+
+```bash
+node internal/scripts/legal_versions.mjs bump terms non_material   # or privacy; or material, urgent
+```
+
+* `material` or `urgent`: everyone is asked to agree again the next time they open one of our apps.
+* `non_material`: people get a short notice and nothing to agree to.
+
+The build stops when a text changed and its version did not.
+
 ## Environment Variables
 
 | Variable   | Description                        | Default                       |

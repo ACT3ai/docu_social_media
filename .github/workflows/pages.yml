@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # A changed Terms of Service or Privacy Policy needs a new version number (site/pages/consumer/*.yaml).
+      - run: node internal/scripts/legal_versions.mjs check --published
       - run: npm ci
       - run: npm run build # produces ./build or ./dist
         env:

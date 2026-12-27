@@ -1,0 +1,10 @@
+# Version of the published Privacy Policy: {material}.{urgent}.{non_material}
+#   material      the change affects people's rights or duties: everyone is asked to agree again. +1, the others back to 0.
+#   urgent        a change that cannot wait (law, safety, security): everyone is asked to agree again. +1, non_material back to 0.
+#   non_material  wording, spelling, layout: people get a short notice. +1.
+# Every change of privacy.mdx needs a new version. Never edit this file by hand:
+#   node internal/scripts/legal_versions.mjs bump privacy <material|urgent|non_material>
+document: privacy_policy
+version: "2.0.2"
+last_modified: "2026-12-24T05:50:53-08:00"  # when the text last changed
+sha256: "dd9cfa115516934ca8b7ece82fef08984cff065af44d0bd3660c81266325359c"

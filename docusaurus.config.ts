@@ -69,6 +69,8 @@ const config: Config = {
   },
 
   plugins: [
+    // Version numbers and source text of the Terms and the Privacy Policy, read by the apps.
+    "./internal/plugins/legalSource.mjs",
     [
       "@docusaurus/plugin-content-docs",
       {
