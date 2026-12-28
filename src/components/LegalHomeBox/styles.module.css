@@ -9,6 +9,7 @@
 .underBar {
   position: absolute;
   top: calc(100% + 1px); /* under the bar's own line */
+  right: 16px; /* from the browser's edge, however wide the window: never in line with the page's content */
   z-index: -1; /* over the page, under the bar's menus */
 }
 
