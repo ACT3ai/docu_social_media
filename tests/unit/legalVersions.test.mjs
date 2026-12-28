@@ -2,11 +2,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import {bumped, compare, DOCUMENTS, next, numbers, parse, problem, sha256, stamp} from '../../internal/scripts/legal_versions.mjs';
+import {agreeModified, bumped, compare, DOCUMENTS, next, numbers, parse, problem, sha256, stamp} from '../../internal/scripts/legal_versions.mjs';
 
 const read = (f) => fs.readFileSync(new URL(`../../site/pages/consumer/${f}`, import.meta.url), 'utf8');
 const yaml = (o = {}) => {
-  const y = {document: 'terms_of_service', version: '2.0.2', last_modified: '2026-12-23T02:18:04-08:00', sha256: sha256('text'), ...o};
+  const y = {document: 'terms_of_service', version: '2.0.2', last_modified: '2026-12-23T02:18:04-08:00', sha256: sha256('text'), agree_version: '2.0.0', agree_modified: '2026-12-23T02:18:04-08:00', ...o};
   return `# about\n${Object.entries(y).map(([k, v]) => `${k}: "${v}"`).join('\n')}\n`;
 };
 
@@ -36,6 +36,15 @@ test('a changed text without a new version is refused', () => {
   assert.equal(problem('terms', yaml({version: '2.0.3', sha256: sha256('text, changed')}), 'text, changed', yaml()), '');
   assert.match(problem('terms', yaml({version: '2.0.1'}), 'text', yaml()), /lower than 2\.0\.2/);
   assert.equal(problem('terms', yaml(), 'text', '<html>not found</html>'), '');
+});
+
+test('a material or urgent change moves the date the homepage box counts from, a small one does not', () => {
+  const now = new Date('2027-02-03T04:05:06Z');
+  const before = '2026-12-23T02:18:04-08:00';
+  assert.equal(agreeModified(bumped(yaml(), 'new', 'non_material', now), 'x'), before);
+  for (const kind of ['material', 'urgent']) assert.equal(agreeModified(bumped(yaml(), 'new', kind, now), 'x'), stamp(now));
+  assert.match(problem('terms', yaml({version: '3.0.0'}), 'text'), /agree_version/);
+  assert.match(problem('terms', yaml({agree_modified: 'soon'}), 'text'), /agree_modified/);
 });
 
 test('a malformed file is refused', () => {
