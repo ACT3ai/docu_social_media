@@ -27,7 +27,6 @@ type FooterColumn = {
  */
 const COLUMN_TITLE_LINKS: Record<string, string> = {
   "Users (Citizens)": "/",
-  Influencers: "/influencers",
   "Your Social Network": "/fork",
 };
 

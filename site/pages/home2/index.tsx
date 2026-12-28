@@ -270,18 +270,17 @@ function AudienceSection() {
               Learn what we promise you <ArrowIcon />
             </span>
           </Link>
-          <Link to="/influencers" className={styles.audienceCard}>
+          <Link to="https://wecitizens.social/create-account" className={styles.audienceCard}>
             <div className={styles.audienceTag}>For Influencers</div>
             <h3 className={styles.audienceTitle}>
               Stop being throttled. Start being amplified.
             </h3>
             <p className={styles.audienceBody}>
-              Transparent ranking, audience analytics, Hero broadcast
-              amplification, and a creator rev-share. Your audience grows
-              because the algorithm shows your work.
+              Transparent ranking, audience analytics, and Hero broadcast
+              amplification. Your audience grows because the algorithm shows your work.
             </p>
             <span className={styles.audienceLink}>
-              See the influencer program <ArrowIcon />
+              Create your account <ArrowIcon />
             </span>
           </Link>
           <Link to="/fork" className={styles.audienceCard}>

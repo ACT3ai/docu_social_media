@@ -114,7 +114,7 @@ const config: Config = {
         },
         // Thin listing pages and the alternate home design stay out of the sitemap.
         sitemap: {
-          ignorePatterns: ["/blog/tags/**", "/blog/authors/**", "/blog/archive", "/home2", "/influencers/license/", "/influencers/privacy/"],
+          ignorePatterns: ["/blog/tags/**", "/blog/authors/**", "/blog/archive", "/home2", "/influencers/", "/influencers/license/", "/influencers/privacy/"],
         },
       } satisfies Preset.Options,
     ],
@@ -143,7 +143,6 @@ const config: Config = {
       title: "WeCitizens Social",
       items: [
         { to: "/consumer", label: "Users (Citizens)", position: "left" },
-        { to: "/influencers", label: "Influencers", position: "left" },
         { to: "/fork", label: "Your Social Network", position: "left" },
         {
           type: "docSidebar",
@@ -171,13 +170,6 @@ const config: Config = {
       links: [
         {
           title: "Users (Citizens)",
-          items: [
-            { label: "Terms", to: "/consumer/license" },
-            { label: "Privacy", to: "/consumer/privacy" },
-          ],
-        },
-        {
-          title: "Influencers",
           items: [
             { label: "Terms", to: "/consumer/license" },
             { label: "Privacy", to: "/consumer/privacy" },
