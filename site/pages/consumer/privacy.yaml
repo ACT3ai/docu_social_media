@@ -5,6 +5,6 @@
 # Every change of privacy.mdx needs a new version. Never edit this file by hand:
 #   node internal/scripts/legal_versions.mjs bump privacy <material|urgent|non_material>
 document: privacy_policy
-version: "3.0.0"
-last_modified: "2026-12-27T20:19:49-08:00"
-sha256: "0c7bd5ba365a114cc4cc1111f51a3df0c55d43f68f01a5edf03fccac68236a0f"
+version: "3.0.1"
+last_modified: "2026-12-28T04:47:28-08:00"
+sha256: "71954e06df41d1091038bafa23b68cbae608f50a4e12ab792a1e8abd51faf1bd"
