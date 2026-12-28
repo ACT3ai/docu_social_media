@@ -5,6 +5,6 @@
 # Every change of license.mdx needs a new version. Never edit this file by hand:
 #   node internal/scripts/legal_versions.mjs bump terms <material|urgent|non_material>
 document: terms_of_service
-version: "2.0.2"
-last_modified: "2026-12-23T02:18:04-08:00"  # when the text last changed
-sha256: "81a9b0e1d4eaa35937bdecff2da0d488551f63e1e710891677508b94a271275f"
+version: "3.0.0"
+last_modified: "2026-12-27T20:19:49-08:00"
+sha256: "a882045bbcc14aa6ad2f88ccc2ea2c30259e86da407bc3175a6cd6ef72a33c14"
