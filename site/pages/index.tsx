@@ -1,6 +1,9 @@
 import { useEffect, type ReactNode } from "react";
 import Link from "@docusaurus/Link";
 import Layout from "@theme/Layout";
+import {usePluginData} from "@docusaurus/useGlobalData";
+import LegalHomeBox from "@site/src/components/LegalHomeBox";
+import type {HomeDocs} from "@site/src/components/LegalHomeBox/rule.mjs";
 import clsx from "clsx";
 
 import styles from "./index.module.css";
@@ -521,6 +524,7 @@ function CTA() {
 }
 
 export default function Home(): ReactNode {
+  const legal = usePluginData("legal-source") as HomeDocs;
   useScrollReveal();
 
   return (
@@ -528,6 +532,7 @@ export default function Home(): ReactNode {
       title="Speak freely. Grow your audience."
       description="WeCitizens Social is a censorship-resistant social network built on open standards. Your identity is yours. Your followers are yours."
     >
+      <LegalHomeBox docs={legal} bar=".navbar" inset="var(--ifm-navbar-padding-horizontal)" />
       <main id="top">
         <Hero />
         <Problem />

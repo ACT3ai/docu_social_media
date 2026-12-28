@@ -23,6 +23,16 @@ export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex'
 
 const field = (src, key) => src.match(new RegExp(`^${key}: "?([^"\\n#]*?)"?\\s*(?:#.*)?$`, 'm'))?.[1] ?? '';
 
+/** When people last had to agree to the document; the homepage box shows for 4 months after it. Throws when it does not fit. */
+export function agreeModified(src, file) {
+  const [version, agree] = [numbers(field(src, 'version')), numbers(field(src, 'agree_version'))];
+  if (!version || !agree || agree[0] !== version[0] || agree[1] !== version[1] || agree[2] > version[2])
+    throw new Error(`${file}: agree_version must be the version that last raised the material or urgent number`);
+  const date = field(src, 'agree_modified');
+  if (Number.isNaN(Date.parse(date))) throw new Error(`${file}: agree_modified is not a date`);
+  return date;
+}
+
 export function parse(src) {
   return {
     document: field(src, 'document'),
@@ -63,6 +73,11 @@ export function problem(name, yamlSource, text, live) {
     return `${yaml}: last_modified must be a date and time with a time zone`;
   if (y.sha256 !== sha256(text))
     return `${file} changed and ${yaml} did not. Decide what kind of change it is, then run: node internal/scripts/legal_versions.mjs bump ${name} <${KINDS.join('|')}>`;
+  try {
+    agreeModified(yamlSource, yaml);
+  } catch (err) {
+    return err.message;
+  }
   const now = live && parse(live);
   if (!now || !numbers(now.version)) return '';
   if (compare(y.version, now.version) < 0) return `${yaml}: version ${y.version} is lower than ${now.version}, which is published`;
@@ -81,9 +96,12 @@ export function stamp(d) {
 }
 
 export function bumped(yamlSource, text, kind, now) {
-  const y = parse(yamlSource);
+  const version = next(parse(yamlSource).version, kind);
+  const asks = kind !== 'non_material';
   return yamlSource
-    .replace(/^version: .*$/m, `version: "${next(y.version, kind)}"`)
+    .replace(/^agree_version: .*$/m, (line) => (asks ? `agree_version: "${version}"` : line))
+    .replace(/^agree_modified: .*$/m, (line) => (asks ? `agree_modified: "${stamp(now)}"` : line))
+    .replace(/^version: .*$/m, `version: "${version}"`)
     .replace(/^last_modified: .*$/m, `last_modified: "${stamp(now)}"`)
     .replace(/^sha256: .*$/m, `sha256: "${sha256(text)}"`);
 }
