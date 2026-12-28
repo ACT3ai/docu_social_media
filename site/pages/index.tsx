@@ -427,9 +427,9 @@ function Audiences() {
     {
       pill: "For Influencers",
       h: "Stop being throttled. Start being amplified.",
-      p: "Transparent ranking, audience analytics, Hero broadcast amplification, and a creator rev-share. Your audience grows because the algorithm shows your work.",
-      link: "See the influencer program",
-      to: "/influencers",
+      p: "Transparent ranking, audience analytics, and Hero broadcast amplification. Your audience grows because the algorithm shows your work.",
+      link: "Create your account",
+      to: "https://wecitizens.social/create-account",
     },
     {
       pill: "For Operators",

@@ -269,7 +269,7 @@
 }
 
 /* =====================================================================
-   WHY FORK — bullet list with red square dots (matches Influencers)
+   WHY FORK — bullet list with red square dots
    ===================================================================== */
 
 .bullets {
@@ -320,53 +320,6 @@
   font-size: 0.9em;
   font-family: var(--ifm-font-family-monospace);
   color: var(--paper);
-}
-
-/* =====================================================================
-   LAUNCH PATH — phase grid like influencers, but on paper
-   ===================================================================== */
-
-.phases {
-  margin: 56px auto 0;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
-}
-.phase {
-  background: var(--paper-2);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--red);
-  border-radius: 8px;
-  padding: clamp(24px, 2.6vw, 34px);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.phaseTag {
-  display: inline-flex;
-  align-self: flex-start;
-  font-family: var(--sans);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--brass);
-  border: 1px solid rgba(168, 133, 76, 0.45);
-  border-radius: 3px;
-  padding: 4px 9px;
-}
-.phaseTitle {
-  font-family: var(--sans);
-  font-size: clamp(20px, 2.1vw, 25px);
-  font-weight: 600;
-  color: var(--navy);
-  margin: 0;
-  letter-spacing: -0.01em;
-}
-.phaseBody {
-  color: var(--muted);
-  margin: 0;
-  line-height: 1.65;
 }
 
 /* =====================================================================
@@ -455,7 +408,6 @@
 @media (max-width: 980px) {
   .heroGrid { grid-template-columns: 1fr; gap: 44px; }
   .cardGrid { grid-template-columns: 1fr; }
-  .phases { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
   .bullet { grid-template-columns: 1fr; gap: 6px; }

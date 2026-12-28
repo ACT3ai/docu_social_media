@@ -77,9 +77,8 @@ function Hero() {
             <p className={clsx(styles.lead, styles.heroLead, styles.reveal, styles.d2)}>
               Your company can have a social network for the whole world to
               use, like x.com — built on the open-source code behind WeCitizens
-              Social. Fork it, brand it, host it. The economics, the
-              creator program, the moderation stack — all of it ships in
-              the box.
+              Social. Fork it, brand it, host it. The feed, the open-network
+              connections, and the moderation pipeline ship in the box.
             </p>
             <div className={clsx(styles.heroCta, styles.reveal, styles.d3)}>
               <Link
@@ -122,22 +121,22 @@ const CARDS = [
     title: "Direct subscription model",
     tag: "Revenue",
     primary: true,
-    body: "Premium plans, checkout, billing, and wallet ship with the code. Your platform earns from subscribers, not advertisers — the same economics that let WeCitizens Social pay creators what incumbents structurally cannot.",
+    body: "Premium plans, checkout, billing, and wallet ship with the code. Your platform can earn from its subscribers.",
   },
   {
-    title: "Influencer rev share, built in",
-    tag: "Growth",
-    body: "40% of net subscription revenue for as long as the subscriber stays. Permanent first-touch attribution, branded creator landing pages, custom short URLs, and a dashboard that shows every subscriber, every payout, every dispute.",
+    title: "Open-network connections",
+    tag: "Reach",
+    body: "Nostr, Bluesky, and Mastodon support comes with the server, so your members are not shut inside one site.",
   },
   {
-    title: "Attribution + payout engine",
-    tag: "Operations",
-    body: "Tracks every referral click through to paid conversion. Stripe Connect Express handles bank linking, W-9 / W-8BEN tax forms, monthly payout batches, retries, and 1099 filing — without a separate finance team.",
-  },
-  {
-    title: "Admin + compliance tools",
+    title: "Moderation pipeline",
     tag: "Safety",
-    body: "Applications queue, two-admin payout approvals, fraud alerts, audit trails, deadline forfeiture sweeps, and compliance reports. Everything you need to run the program safely at scale.",
+    body: "Every post and upload goes through a scanning pipeline before it is published. Connect your own scanners; the commercial ones are not part of the public code.",
+  },
+  {
+    title: "Inside and outside, kept apart",
+    tag: "Architecture",
+    body: "Unscanned content from other networks stays in its own database and only reaches your members after it has been checked.",
   },
 ];
 
@@ -152,9 +151,8 @@ function WhatsIncluded() {
           </h2>
           <p className={clsx(styles.lead, styles.reveal, styles.d2)}>
             When you fork WeCitizens Social you get the entire platform — feed,
-            posts, profiles, follows, moderation, admin tools, and a
-            production-grade monetization engine. Stand up your own brand,
-            your own community, your own economics on day one.
+            posts, profiles, follows, moderation, and admin tools. Stand up
+            your own brand and your own community.
           </p>
         </div>
         <div className={styles.cardGrid}>
@@ -177,41 +175,29 @@ function WhatsIncluded() {
 
 const REASONS = [
   {
-    title: "A structural moat, not a feature.",
+    title: "No single owner.",
     body: (
       <>
-        A 40% share of subscription revenue gives creators a reason to
-        bring their audience. The program ships with the code.
+        The code is public and the posts travel on open standards. Anyone
+        can run a copy, so no one company holds the off switch.
       </>
     ),
   },
   {
-    title: "Influencers are the network-effect breaker.",
+    title: "Your members are reachable on day one.",
     body: (
       <>
-        Trusted creators move audiences. Direct financial alignment gives
-        them a reason to actively recruit their followers off incumbent
-        platforms and onto yours.
+        Posts flow in and out through networks people already use, instead
+        of starting from an empty room.
       </>
     ),
   },
   {
-    title: "Branded creator landing pages.",
+    title: "The slow parts are already built.",
     body: (
       <>
-        Every influencer gets <code>yourdomain.com/i/[slug]</code>, a
-        customizable two-panel landing page, OG previews, and link
-        analytics — without you writing any of it.
-      </>
-    ),
-  },
-  {
-    title: "Months saved on the unglamorous parts.",
-    body: (
-      <>
-        Attribution edge cases, chargeback clawbacks, 4-month payout
-        deadlines, distributed scheduler locking, and fraud heuristics are
-        already specified, built, and tested.
+        Feed building, ranking, accounts, media, database migrations, and
+        the scan-before-publish pipeline are in the code.
       </>
     ),
   },
@@ -223,14 +209,13 @@ function WhyFork() {
       <div className={styles.container}>
         <div className={styles.secHead}>
           <span className={clsx(styles.eyebrow, styles.onNavy, styles.reveal)}>
-            Architecture, not advertising
+            Open code, open standards
           </span>
           <h2 className={clsx(styles.display, styles.reveal, styles.d1)}>
             Why fork instead of building from scratch.
           </h2>
           <p className={clsx(styles.lead, styles.leadOnNavy, styles.reveal, styles.d2)}>
-            The hard parts are already wired up — and the structural
-            advantages are inherited the moment you deploy.
+            The hard parts are already wired up.
           </p>
         </div>
         <ul className={styles.bullets}>
@@ -248,60 +233,6 @@ function WhyFork() {
   );
 }
 
-const PHASES = [
-  {
-    tag: "Phase 0 — Foundation",
-    title: "Identify your founding 20 creators.",
-    body: "Variety of niches, mix of mid-tier and micro audiences, all authentic users of your platform.",
-  },
-  {
-    tag: "Phase 1 — Closed beta",
-    title: "Invite the founding class.",
-    body: "Validate attribution end to end. Run at least one full payout cycle. Exit when 10+ have a paying subscriber and the admin tools have processed a batch.",
-  },
-  {
-    tag: "Phase 2 — Soft launch",
-    title: "Open applications.",
-    body: "In-platform banners and welcome emails recruit your early applicants. Goal: 500 approved influencers in 30 days, 2,000 paying subscribers in 60.",
-  },
-  {
-    tag: "Phase 3 — Public launch",
-    title: "Earned media + flywheel.",
-    body: "Creator-economy newsletters, comparison content, real-earnings case studies. The flywheel becomes self-funded.",
-  },
-];
-
-function LaunchPath() {
-  return (
-    <section className={styles.section}>
-      <div className={styles.container}>
-        <div className={clsx(styles.secHead, styles.center)}>
-          <span className={clsx(styles.eyebrow, styles.center, styles.reveal)}>
-            The launch playbook
-          </span>
-          <h2 className={clsx(styles.display, styles.reveal, styles.d1)}>
-            A proven path from beta to public launch.
-          </h2>
-          <p className={clsx(styles.lead, styles.reveal, styles.d2)}>
-            The same phased launch playbook used for WeCitizens Social ships with
-            the open source. Fork it, adapt it to your brand, follow the
-            script.
-          </p>
-        </div>
-        <div className={styles.phases}>
-          {PHASES.map((p) => (
-            <div key={p.tag} className={clsx(styles.phase, styles.reveal)}>
-              <span className={styles.phaseTag}>{p.tag}</span>
-              <h3 className={styles.phaseTitle}>{p.title}</h3>
-              <p className={styles.phaseBody}>{p.body}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function CTA() {
   return (
     <section className={clsx(styles.section, styles.cta)}>
@@ -311,8 +242,7 @@ function CTA() {
           Stand up your own social network.
         </h2>
         <p className={clsx(styles.lead, styles.reveal, styles.d2)}>
-          The code is licensed under MIT. The economics are built in. The
-          playbook ships with it. Request access, fork it, and deploy on AWS
+          The code is licensed under MIT. Request access, fork it, and deploy on AWS
           or your own hardware.
         </p>
         <div className={clsx(styles.ctaActions, styles.reveal, styles.d3)}>
@@ -351,14 +281,13 @@ export default function ForkOverview(): ReactNode {
   return (
     <Layout
       title="Your Social Network — Open Source Code"
-      description="Run your own social network on WeCitizens Social's open source code. Premium subscriptions, influencer revenue share, attribution, and payouts all included."
+      description="Run your own social network on WeCitizens Social's open source code. Feed, posts, profiles, open-network connections, and a moderation pipeline."
     >
       <main>
         <Hero />
         <WhatsIncluded />
         <WhyFork />
         <OpenSourceBackbones variant="alt" />
-        <LaunchPath />
         <CTA />
       </main>
     </Layout>

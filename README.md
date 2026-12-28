@@ -36,7 +36,6 @@ heard.
 | Section | Path | Who it's for |
 | --- | --- | --- |
 | Users (Citizens) | `/consumer` | People joining the network to speak and be heard |
-| Influencers | `/influencers` | Creators bringing an audience they want to keep owning |
 | Your Social Network | `/fork` | Anyone forking or self-hosting their own network on our stack |
 | Videos | `/videos` | Video walkthroughs and explainers |
 | Docs | `/docs` | Nostr concepts, keys, relays, getting started |
@@ -92,7 +91,7 @@ or when those lines differ from the yaml.
 site/
   docs/         Documentation pages
   blog/         Blog posts
-  pages/        Standalone pages (homepage, consumer, influencers, fork, info)
+  pages/        Standalone pages (homepage, consumer, fork, info)
   videos/       Videos section (docs plugin instance)
   static/       Logo, favicon, CNAME, and static assets
 internal/
