@@ -532,7 +532,7 @@ export default function Home(): ReactNode {
       title="Speak freely. Grow your audience."
       description="WeCitizens Social is a censorship-resistant social network built on open standards. Your identity is yours. Your followers are yours."
     >
-      <LegalHomeBox docs={legal} bar=".navbar" inset="var(--ifm-navbar-padding-horizontal)" />
+      <LegalHomeBox docs={legal} bar=".navbar" />
       <main id="top">
         <Hero />
         <Problem />
