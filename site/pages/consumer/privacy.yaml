@@ -6,5 +6,5 @@
 #   node internal/scripts/legal_versions.mjs bump privacy <material|urgent|non_material>
 document: privacy_policy
 version: "3.0.0"
-last_modified: "2026-12-28T09:58:07+05:45"
-sha256: "a1f64138d3d7a4529d468afe3d55fdee5b6ace972ab264a25838673893912980"
+last_modified: "2026-12-27T20:19:49-08:00"
+sha256: "0c7bd5ba365a114cc4cc1111f51a3df0c55d43f68f01a5edf03fccac68236a0f"
