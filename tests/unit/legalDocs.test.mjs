@@ -3,23 +3,19 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import GithubSlugger from 'github-slugger';
-import {parse} from '../../internal/scripts/legal_versions.mjs';
 import {scrollFor} from '../../src/clientModules/tocFollow/scrollFor.mjs';
 import {isEmbedded} from '../../src/clientModules/embedded/isEmbedded.mjs';
 
 const read = (p) => fs.readFileSync(new URL(`../../site/pages/${p}`, import.meta.url), 'utf8');
 const docs = {terms: read('consumer/license.mdx'), privacy: read('consumer/privacy.mdx')};
-const yaml = {terms: read('consumer/terms.yaml'), privacy: read('consumer/privacy.yaml')};
-const printed = (s) => s.match(/^\*\*Version:\*\* (\d+\.\d+\.\d+) \(([A-Z][a-z]+ \d{1,2}, \d{4})\)$/m);
-const longDate = (iso) => new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-US', {dateStyle: 'long', timeZone: 'UTC'});
 const sections = (s) => [...s.matchAll(/^## (\d+)\. (.+)$/gm)].map((m) => ({n: Number(m[1]), text: `${m[1]}. ${m[2]}`}));
 
-test('each document prints the number and the date of its version file', () => {
+test('no start date is typed into a document: it follows from the date of the last material or urgent change', () => {
   for (const [name, src] of Object.entries(docs)) {
-    const [, number, date] = printed(src) ?? [];
-    const y = parse(yaml[name]);
-    assert.equal(number, y.version, name);
-    assert.equal(date, longDate(y.lastModified), name);
+    const top = src.slice(0, src.indexOf('## At a Glance'));
+    assert.match(top, /thirty \(30\) days after the date of the last material or urgent change shown above/, name);
+    const dates = top.split('\n').filter((l) => /\b20\d\d\b/.test(l));
+    assert.deepEqual(dates.map((l) => l.split(':')[0]), ['**Version', '**Last material or urgent change'], name);
   }
 });
 

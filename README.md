@@ -75,7 +75,9 @@ node internal/scripts/legal_versions.mjs bump terms non_material   # or privacy;
 * `material` or `urgent`: everyone is asked to agree again the next time they open one of our apps.
 * `non_material`: people get a short notice and nothing to agree to.
 
-The build stops when a text changed and its version did not.
+The command also writes the two lines at the top of the text, **Version** and **Last material or urgent change**. Never type a
+start date into a document: it follows from the second line. The build stops when a text changed and its version did not,
+or when those lines differ from the yaml.
 
 ## Environment Variables
 

@@ -5,7 +5,8 @@
 //   node internal/scripts/legal_versions.mjs check              every yaml belongs to the text beside it (runs before each build)
 //   node internal/scripts/legal_versions.mjs check --published  the same, and against what the site serves now (runs before each deploy)
 //   node internal/scripts/legal_versions.mjs bump <terms|privacy> <material|urgent|non_material>
-//                                                                after every change of the text: new number, date and sha256
+//                                                                after every change of the text: new number, date and sha256,
+//                                                                also in the lines at the top of the text
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -54,6 +55,24 @@ export function compare(a, b) {
   return 0;
 }
 
+/** "December 27, 2026" in Pacific time, the day every visitor reads (also the homepage box). */
+const longDay = (at) => new Intl.DateTimeFormat('en-US', {dateStyle: 'long', timeZone: 'America/Los_Angeles'}).format(new Date(at));
+
+/** The text with the version lines at its top as its yaml has them, so no date in a document is typed by hand. */
+export function stamped(yamlSource, text) {
+  const y = parse(yamlSource);
+  let out = String(text);
+  for (const [label, version, at] of [
+    ['Version', y.version, y.lastModified],
+    ['Last material or urgent change', `version ${field(yamlSource, 'agree_version')}`, field(yamlSource, 'agree_modified')],
+  ]) {
+    const line = new RegExp(`^\\*\\*${label}:\\*\\* .*$`, 'm');
+    if (!line.test(out)) throw new Error(`the text has no line "**${label}:** ..."`);
+    out = out.replace(line, `**${label}:** ${version} (${longDay(at)})`);
+  }
+  return out;
+}
+
 /** A higher number puts the ones to the right of it back to zero. */
 export function next(version, kind) {
   const [material, urgent, nonMaterial] = numbers(version);
@@ -75,6 +94,7 @@ export function problem(name, yamlSource, text, live) {
     return `${file} changed and ${yaml} did not. Decide what kind of change it is, then run: node internal/scripts/legal_versions.mjs bump ${name} <${KINDS.join('|')}>`;
   try {
     agreeModified(yamlSource, yaml);
+    if (stamped(yamlSource, text) !== String(text)) return `${file}: the version lines at its top are not those of ${yaml}; the bump command writes them`;
   } catch (err) {
     return err.message;
   }
@@ -95,15 +115,17 @@ export function stamp(d) {
   return `${at}${off < 0 ? '-' : '+'}${pad(Math.floor(Math.abs(off) / 60))}:${pad(Math.abs(off) % 60)}`;
 }
 
+/** The new yaml and the text with its version lines. */
 export function bumped(yamlSource, text, kind, now) {
   const version = next(parse(yamlSource).version, kind);
   const asks = kind !== 'non_material';
-  return yamlSource
+  const yaml = yamlSource
     .replace(/^agree_version: .*$/m, (line) => (asks ? `agree_version: "${version}"` : line))
     .replace(/^agree_modified: .*$/m, (line) => (asks ? `agree_modified: "${stamp(now)}"` : line))
     .replace(/^version: .*$/m, `version: "${version}"`)
-    .replace(/^last_modified: .*$/m, `last_modified: "${stamp(now)}"`)
-    .replace(/^sha256: .*$/m, `sha256: "${sha256(text)}"`);
+    .replace(/^last_modified: .*$/m, `last_modified: "${stamp(now)}"`);
+  const newText = stamped(yaml, text);
+  return {yaml: yaml.replace(/^sha256: .*$/m, `sha256: "${sha256(newText)}"`), text: newText};
 }
 
 const dir = new URL('../../site/pages/consumer/', import.meta.url);
@@ -124,10 +146,11 @@ async function main([command, name, kind]) {
   if (command === 'bump') {
     if (!DOCUMENTS[name] || !KINDS.includes(kind)) throw new Error(`bump <${Object.keys(DOCUMENTS).join('|')}> <${KINDS.join('|')}>`);
     const path = new URL(DOCUMENTS[name].yaml, dir);
-    const text = fs.readFileSync(new URL(DOCUMENTS[name].text, dir));
-    const out = bumped(fs.readFileSync(path, 'utf8'), text, kind, new Date());
-    fs.writeFileSync(path, out);
-    console.log(`${DOCUMENTS[name].yaml}: version ${parse(out).version}`);
+    const textPath = new URL(DOCUMENTS[name].text, dir);
+    const out = bumped(fs.readFileSync(path, 'utf8'), fs.readFileSync(textPath, 'utf8'), kind, new Date());
+    fs.writeFileSync(textPath, out.text);
+    fs.writeFileSync(path, out.yaml);
+    console.log(`${DOCUMENTS[name].yaml}: version ${parse(out.yaml).version}`);
     return;
   }
   if (command !== 'check') throw new Error('check [--published] | bump <terms|privacy> <material|urgent|non_material>');

@@ -5,9 +5,9 @@
 # Every change of license.mdx needs a new version. Never edit this file by hand:
 #   node internal/scripts/legal_versions.mjs bump terms <material|urgent|non_material>
 document: terms_of_service
-version: "3.0.1"
-last_modified: "2026-12-28T04:47:28-08:00"
-sha256: "04fb420811ce924d68f97297cf6a73c96919884d36803c10afa0cb40a7603895"
+version: "3.0.2"
+last_modified: "2026-12-28T05:55:30-08:00"
+sha256: "274c75c9ef76205271a6693435307f918aa335a69979b61c7ea6c87ad6fa12e5"
 # The newest version that raised the material or the urgent number, and when: for 4 months after it the homepage tells
 # visitors that this document changed. The bump command writes both; a non-material change leaves them alone.
 agree_version: "3.0.0"
