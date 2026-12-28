@@ -5,9 +5,9 @@
 # Every change of privacy.mdx needs a new version. Never edit this file by hand:
 #   node internal/scripts/legal_versions.mjs bump privacy <material|urgent|non_material>
 document: privacy_policy
-version: "3.0.2"
-last_modified: "2026-12-28T05:55:30-08:00"
-sha256: "2b83a997eb9091ec2fdb4cf96217d5cc9324c8242008dbd72d1d29acbc225cc5"
+version: "3.0.3"
+last_modified: "2026-12-28T10:29:47-08:00"
+sha256: "8abbc0bd766e0bcd15c1494b806dfc760fe8f9ed974249a4ec05ce925529e2b3"
 # The newest version that raised the material or the urgent number, and when: for 4 months after it the homepage tells
 # visitors that this document changed. The bump command writes both; a non-material change leaves them alone.
 agree_version: "3.0.0"
