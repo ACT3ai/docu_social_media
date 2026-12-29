@@ -13,7 +13,8 @@ const sections = (s) => [...s.matchAll(/^## (\d+)\. (.+)$/gm)].map((m) => ({n: N
 test('no start date is typed into a document: it follows from the date of the last material or urgent change', () => {
   for (const [name, src] of Object.entries(docs)) {
     const top = src.slice(0, src.indexOf('## At a Glance'));
-    assert.match(top, /thirty \(30\) days after the date of the last material or urgent change shown above/, name);
+    assert.match(top, /applies as soon as we give you a notice of it in the product/, name);
+    assert.match(top, /made in version 4\.0\.0 or earlier applies thirty \(30\) days after the date of that version/, name);
     const dates = top.split('\n').filter((l) => /\b20\d\d\b/.test(l));
     assert.deepEqual(dates.map((l) => l.split(':')[0]), ['**Version', '**Last material or urgent change'], name);
   }
